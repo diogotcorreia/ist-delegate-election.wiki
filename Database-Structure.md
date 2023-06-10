@@ -1,0 +1,40 @@
+To avoid storing personal information about all users, we will not have a `users` table: all the relevant information about the user (username, display name and the elections they can participate in) are stored in their authentication token (JWT) and are fetched during the OAuth login process.
+
+As such, we will only need to store information about the elections themselves.  
+Elections have two distinct periods: the candidacy period, where students can self-nominate or nominate another student to be a candidate in the election; and the voting period, where students can vote on the available candidates, or vote blank.
+
+Furthermore, elections and tie, and therefore it must be possible to relaunch elections as a second round (or third, fourth, etc).
+
+As such, the system must store the following information about an election:
+- Degree
+- Curricular Year
+- Candidacy Period Start
+- Candidacy Period End
+- Voting Period Start
+- Voting Period End
+- Round
+
+Since it is not possible to validate nominations automatically (by others; self-nominations can be validated), we must first store a list of the nominations that must be manually validated.
+
+As such, the system must store the following information about a nomination:
+- Election
+- Username
+- Display Name
+- Valid
+
+Additionally, we must have a way to store votes. We are taking a simplistic approach and only storing a number of votes and the list of voters, which ensures anonymity (as long as there is more than 1 vote per election and we are not taking snapshots of the database during the election) and prevents duplicate voting.  
+The database structure takes into account the possibility of introducing homomorphic encryption in the future, similar to Helios.
+
+As such, the system must store information about votes in two different places.
+First, the number of votes in each of the options:
+- Election
+- Nomination (can be null, which represents a blank vote)
+- Count
+
+Second, those who voted:
+- Election
+- Username
+
+Finally, we have to store admin data, most concretely the usernames of the users who have access to the back-office:
+- Username
+- Added Date (not really needed; just for UI purposes)
