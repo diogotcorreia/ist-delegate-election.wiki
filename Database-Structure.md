@@ -7,12 +7,14 @@ Elections have two distinct periods: the candidacy period, where students can se
 
 Furthermore, elections can tie, and therefore it must be possible to relaunch elections as a second round (or third, fourth, etc).
 
+Finally, some degrees have degree-wide elections instead of an election per curricular year (e.g. PhD degrees).
+
 As such, the system must store the following information about an election:
 
 - Id (auto-increment)
 - Academic Year (for archival purposes)
 - Degree
-- Curricular Year
+- Curricular Year (can be null)
 - Candidacy Period Start
 - Candidacy Period End
 - Voting Period Start
