@@ -1,13 +1,16 @@
-To avoid storing personal information about all users, we will not have a `users` table: all the relevant information about the user (username, display name and the elections they can participate in) are stored in their authentication token (JWT) and are fetched during the OAuth login process.
+To avoid storing personal information about all users, we will not have a `users` table: all the relevant information about the user (username, display name and the elections they can participate in) are stored in their session and are fetched during the OAuth login process.
 
 ## Elections
 
 As such, we will only need to store information about the elections themselves.  
 Elections have two distinct periods: the candidacy period, where students can self-nominate or nominate another student to be a candidate in the election; and the voting period, where students can vote on the available candidates, or vote blank.
 
-Furthermore, elections and tie, and therefore it must be possible to relaunch elections as a second round (or third, fourth, etc).
+Furthermore, elections can tie, and therefore it must be possible to relaunch elections as a second round (or third, fourth, etc).
 
 As such, the system must store the following information about an election:
+
+- Id (auto-increment)
+- Academic Year (for archival purposes)
 - Degree
 - Curricular Year
 - Candidacy Period Start
@@ -32,14 +35,16 @@ Additionally, we must have a way to store votes. We are taking a simplistic appr
 The database structure takes into account the possibility of introducing homomorphic encryption in the future, similar to Helios.
 
 As such, the system must store information about votes in two different places.
-First, the number of votes in each of the options:
+First, the number of votes in each of the options (except for blank votes, which are not stored):
 - Election
-- Nomination (can be null, which represents a blank vote)
+- Nomination
 - Count
 
 Second, those who voted:
 - Election
 - Username
+
+Blank votes can be calculated by subtracting the total votes from the registered votes.
 
 ## Admin Data
 
