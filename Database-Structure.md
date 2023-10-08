@@ -48,6 +48,17 @@ Second, those who voted:
 
 Blank votes can be calculated by subtracting the total votes from the registered votes.
 
+## User Degree Overrides
+
+In certain situations, we might want to override the degrees given to a certain user or group of users.
+Therefore, we must store a mapping between users and their degree and curricular year:
+
+- Username
+- Degree Id
+- Curricular Year
+
+When a user logs in, we add the degrees that are present in this table. If the user already has the overridden degree but with a different curricular year, we keep the overridden year.
+
 ## Admin Data
 
 Finally, we have to store admin data, most concretely the usernames of the users who have access to the back-office:
